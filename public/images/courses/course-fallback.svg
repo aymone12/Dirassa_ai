@@ -1,0 +1,17 @@
+<svg width="960" height="540" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="540" rx="36" fill="url(#bg)"/>
+  <circle cx="800" cy="96" r="150" fill="#B8DCFF" opacity=".45"/>
+  <circle cx="134" cy="440" r="190" fill="#D9EBFF" opacity=".7"/>
+  <rect x="258" y="132" width="444" height="276" rx="34" fill="white" fill-opacity=".86" stroke="#B8DCFF" stroke-width="3"/>
+  <path d="M377 209c0-19 15-34 34-34h138c19 0 34 15 34 34v117c0 19-15 34-34 34H411c-19 0-34-15-34-34V209Z" fill="#EAF4FF"/>
+  <path d="M441 252c0-13 14-22 26-15l65 38c12 7 12 24 0 31l-65 38c-12 7-26-2-26-15v-77Z" fill="#2D8FFF"/>
+  <text x="480" y="446" text-anchor="middle" fill="#10131A" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="800">Dirassa AI</text>
+  <text x="480" y="485" text-anchor="middle" fill="#2D8FFF" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4">BAC LEARNING</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7FAFF"/>
+      <stop offset=".48" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EAF4FF"/>
+    </linearGradient>
+  </defs>
+</svg>

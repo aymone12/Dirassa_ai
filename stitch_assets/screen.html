@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>dirasati ai — master your bac</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#10131a",
+                    "on-primary-container": "#002955",
+                    "on-error": "#690005",
+                    "secondary": "#a9c7ff",
+                    "primary-fixed-dim": "#a7c8ff",
+                    "surface-container-lowest": "#0b0e15",
+                    "primary-container": "#3391ff",
+                    "secondary-fixed": "#d6e3ff",
+                    "on-primary": "#003061",
+                    "surface-dim": "#10131a",
+                    "on-secondary-fixed-variant": "#00468b",
+                    "inverse-primary": "#005eb3",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#180065",
+                    "on-primary-fixed": "#001b3c",
+                    "inverse-on-surface": "#2d3038",
+                    "on-surface-variant": "#c0c6d6",
+                    "surface-tint": "#a7c8ff",
+                    "outline": "#8a919f",
+                    "tertiary": "#c7bfff",
+                    "surface-container-highest": "#31353c",
+                    "tertiary-fixed-dim": "#c7bfff",
+                    "on-tertiary-fixed-variant": "#4228bb",
+                    "surface-bright": "#363941",
+                    "inverse-surface": "#e0e2ec",
+                    "tertiary-container": "#8e7fff",
+                    "on-background": "#e0e2ec",
+                    "error-container": "#93000a",
+                    "secondary-fixed-dim": "#a9c7ff",
+                    "on-secondary-fixed": "#001b3d",
+                    "error": "#ffb4ab",
+                    "outline-variant": "#414753",
+                    "surface-container-high": "#262a31",
+                    "on-tertiary-container": "#25008c",
+                    "on-surface": "#e0e2ec",
+                    "background": "#10131a",
+                    "primary": "#a7c8ff",
+                    "on-secondary-container": "#dfe8ff",
+                    "surface-variant": "#31353c",
+                    "surface-container": "#1c2027",
+                    "primary-fixed": "#d5e3ff",
+                    "on-secondary": "#003062",
+                    "tertiary-fixed": "#e4deff",
+                    "on-primary-fixed-variant": "#004689",
+                    "on-tertiary": "#2b009e",
+                    "secondary-container": "#0367c7",
+                    "surface-container-low": "#181c22",
+                    "ai-purple": "#6D5DFC",
+                    "ai-cyan": "#00D4FF",
+                    "ai-navy": "#050816",
+                    "brand-primary": "#2d8fff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "xl": "40px",
+                    "md": "16px",
+                    "unit": "4px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "body-md": ["Hanken Grotesk"],
+                    "label-sm": ["Geist"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "hero-display-mobile": ["Hanken Grotesk"],
+                    "hero-display": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "label-sm": ["13px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "hero-display-mobile": ["40px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "hero-display": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #070707;
+            color: #e0e2ec;
+            scroll-behavior: smooth;
+        }
+        .glass-card {
+            background: rgba(20, 20, 24, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(45, 143, 255, 0.4);
+            transform: translateY(-4px);
+        }
+        .blue-glow {
+            background: radial-gradient(circle, rgba(26, 111, 207, 0.1) 0%, rgba(26, 111, 207, 0) 70%);
+        }
+        .marquee {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            gap: 4rem;
+            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+        }
+        .marquee-content {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-around;
+            min-width: 100%;
+            gap: 4rem;
+            animation: scroll 40s linear infinite;
+        }
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(-100% - 4rem)); }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .feature-card-wrapper {
+            perspective: 1000px;
+        }
+        .feature-card {
+            transition: transform 0.1s ease-out;
+            transform-style: preserve-3d;
+            background: rgba(28, 32, 39, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.02);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                600px circle at var(--mouse-x) var(--mouse-y),
+                rgba(45, 143, 255, 0.15),
+                transparent 40%
+            );
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        .icon-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Redesigned AI Architecture Styles */
+        .neural-node {
+            background: rgba(13, 17, 23, 0.9);
+            border: 1px solid rgba(45, 143, 255, 0.2);
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            position: absolute;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(45, 143, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 20;
+            width: fit-content;
+            min-width: 160px;
+        }
+        .neural-node:hover {
+            border-color: rgba(45, 143, 255, 0.6);
+            box-shadow: 0 0 25px rgba(45, 143, 255, 0.2);
+            transform: translateY(-4px) scale(1.02);
+        }
+        .neural-node .icon-box {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(45, 143, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(45, 143, 255, 0.2);
+        }
+        .neural-node span {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #e0e2ec;
+        }
+        
+        .central-core {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #2d8fff 0%, rgba(45, 143, 255, 0.2) 60%, transparent 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 30;
+        }
+        .core-inner {
+            width: 60px;
+            height: 60px;
+            background: #0b0e15;
+            border: 2px solid #2d8fff;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(45, 143, 255, 0.6);
+            animation: pulse-core 3s infinite ease-in-out;
+        }
+        @keyframes pulse-core {
+            0%, 100% { box-shadow: 0 0 20px rgba(45, 143, 255, 0.4); transform: scale(1); }
+            50% { box-shadow: 0 0 40px rgba(45, 143, 255, 0.8); transform: scale(1.05); }
+        }
+        
+        .floating-node {
+            animation: node-float 6s infinite ease-in-out;
+        }
+        @keyframes node-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .svg-connections {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .connection-line {
+            fill: none;
+            stroke: rgba(45, 143, 255, 0.15);
+            stroke-width: 1.5;
+            stroke-dasharray: 4 4;
+            animation: flow 20s linear infinite;
+        }
+        @keyframes flow {
+            to { stroke-dashoffset: -100; }
+        }
+        
+        .deep-glow {
+            background: radial-gradient(circle at center, rgba(45, 143, 255, 0.08) 0%, transparent 70%);
+        }
+
+        /* Navbar Resizable Behavior & Transitions */
+        #main-nav {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #main-nav.scrolled {
+            margin-top: 1rem;
+            max-width: calc(100% - 2rem);
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(16, 19, 26, 0.85);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+        @media (min-width: 1024px) {
+            #main-nav.scrolled {
+                max-width: 900px;
+            }
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #2D8FFF;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        #mobile-menu {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+            transform-origin: top;
+        }
+        #mobile-menu.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden bg-surface">
+<!-- Navigation -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-center w-full px-4 md:px-0">
+<nav class="w-full max-w-container-max bg-surface/0 backdrop-blur-0 transition-all duration-300 h-20 flex items-center" id="main-nav">
+<div class="w-full px-gutter flex items-center justify-between">
+<!-- Logo -->
+<div class="flex-shrink-0">
+<a class="font-hero-display text-2xl lowercase text-primary flex items-center gap-2" href="#">
+<span class="w-8 h-8 rounded-lg bg-brand-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">auto_awesome</span>
+</span>
+                    dirasati ai
+                </a>
+</div>
+<!-- Desktop Links -->
+<div class="hidden lg:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
+<a class="nav-link text-on-surface-variant hover:text-on-surface text-sm lowercase transition-colors" href="#how-it-works">platform</a>
+<a class="nav-link text-on-surface-variant hover:text-on-surface text-sm lowercase transition-colors" href="#features">features</a>
+<a class="nav-link text-on-surface-variant hover:text-on-surface text-sm lowercase transition-colors" href="#pricing">pricing</a>
+<a class="nav-link text-on-surface-variant hover:text-on-surface text-sm lowercase transition-colors" href="#">about</a>
+</div>
+<!-- Right Actions -->
+<div class="hidden md:flex items-center gap-4">
+<button class="px-5 py-2 text-on-surface-variant hover:text-on-surface text-sm font-medium transition-colors lowercase">login</button>
+<button class="px-6 py-2.5 bg-brand-primary text-white rounded-full font-label-sm text-label-sm hover:brightness-110 hover:shadow-[0_0_20px_-5px_rgba(45,143,255,0.4)] active:scale-95 transition-all lowercase">get started</button>
+</div>
+<!-- Mobile Toggle -->
+<button class="lg:hidden p-2 text-on-surface-variant hover:text-on-surface transition-colors" id="mobile-menu-toggle">
+<span class="material-symbols-outlined text-2xl" id="menu-icon">menu</span>
+</button>
+</div>
+</nav>
+<!-- Mobile Menu Overlay -->
+<div class="hidden absolute top-24 left-4 right-4 bg-surface-container border border-white/5 rounded-2xl p-6 shadow-2xl z-40 lg:hidden" id="mobile-menu">
+<div class="flex flex-col gap-6">
+<a class="text-on-surface-variant hover:text-primary text-lg lowercase py-2 border-b border-white/5" href="#how-it-works">platform</a>
+<a class="text-on-surface-variant hover:text-primary text-lg lowercase py-2 border-b border-white/5" href="#features">features</a>
+<a class="text-on-surface-variant hover:text-primary text-lg lowercase py-2 border-b border-white/5" href="#pricing">pricing</a>
+<a class="text-on-surface-variant hover:text-primary text-lg lowercase py-2 border-b border-white/5" href="#">about</a>
+<div class="flex flex-col gap-4 mt-4">
+<button class="w-full py-3 text-on-surface-variant hover:text-on-surface text-center font-medium lowercase">login</button>
+<button class="w-full py-4 bg-brand-primary text-white rounded-xl font-bold lowercase">get started</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative min-h-screen pt-32 flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<video autoplay="" class="w-full h-full object-cover opacity-20" loop="" muted="" playsinline="">
+<source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_063509_7d167302-4fd4-480b-8260-18ab572333d4.mp4" type="video/mp4"/>
+</video>
+<div class="absolute inset-0 bg-gradient-to-b from-surface via-surface/80 to-surface"></div>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] blue-glow z-10 pointer-events-none"></div>
+<div class="relative z-20 w-full max-w-container-max px-gutter flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-label-sm text-xs mb-8 lowercase">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+            trusted by 65,000+ students across morocco
+        </div>
+<h1 class="font-hero-display text-5xl md:text-8xl leading-none tracking-tight mb-8">
+<span class="block">master your bac</span>
+<span class="block text-primary">with intelligence</span>
+</h1>
+<p class="max-w-2xl font-body-lg text-body-lg text-on-surface-variant lowercase mb-12">
+            The first AI-powered platform tailored for the Moroccan terminale. Personalized learning paths, instant answers, and adaptive practice for every track.
+        </p>
+<div class="flex flex-col sm:flex-row gap-4 mb-20">
+<button class="px-8 py-4 bg-[#2D8FFF] text-white rounded-xl font-bold hover:shadow-[0_0_30px_-5px_rgba(45,143,255,0.5)] transition-all flex items-center gap-2">
+                Start Learning Now <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="px-8 py-4 bg-surface-container border border-white/10 rounded-xl font-bold hover:bg-surface-container-high transition-all">
+                Explore Courses
+            </button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12 w-full max-w-4xl pt-12 border-t border-white/5">
+<div>
+<div class="text-3xl font-hero-display text-primary">65k+</div>
+<div class="text-on-surface-variant font-label-sm lowercase mt-1">active users</div>
+</div>
+<div>
+<div class="text-3xl font-hero-display text-primary">300k+</div>
+<div class="text-on-surface-variant font-label-sm lowercase mt-1">ai exercises</div>
+</div>
+<div>
+<div class="text-3xl font-hero-display text-primary">98%</div>
+<div class="text-on-surface-variant font-label-sm lowercase mt-1">pass rate</div>
+</div>
+<div>
+<div class="text-3xl font-hero-display text-primary">24/7</div>
+<div class="text-on-surface-variant font-label-sm lowercase mt-1">ai tutor support</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Logo Marquee -->
+<div class="py-12 bg-surface-container-lowest border-y border-white/5 overflow-hidden">
+<div class="marquee">
+<div class="marquee-content">
+<span class="text-2xl font-bold opacity-30 lowercase">lycée moulay youssef</span>
+<span class="text-2xl font-bold opacity-30 lowercase">lycée lalla aicha</span>
+<span class="text-2xl font-bold opacity-30 lowercase">groupe scolaire la résidence</span>
+<span class="text-2xl font-bold opacity-30 lowercase">lycée descartes</span>
+<span class="text-2xl font-bold opacity-30 lowercase">lycée technique mohammedia</span>
+<span class="text-2xl font-bold opacity-30 lowercase">institution annis</span>
+</div>
+<div aria-hidden="true" class="marquee-content">
+<span class="text-2xl font-bold opacity-30 lowercase">lycée moulay youssef</span>
+<span class="text-2xl font-bold opacity-30 lowercase">lycée lalla aicha</span>
+<span class="text-2xl font-bold opacity-30 lowercase">groupe scolaire la résidence</span>
+<span class="text-2xl font-bold opacity-30 lowercase">lycée descartes</span>
+<span class="text-2xl font-bold opacity-30 lowercase">lycée technique mohammedia</span>
+<span class="text-2xl font-bold opacity-30 lowercase">institution annis</span>
+</div>
+</div>
+</div>
+<!-- How it Works Section -->
+<section class="py-32 px-gutter max-w-container-max mx-auto" id="how-it-works">
+<div class="text-center mb-24">
+<h2 class="font-headline-lg text-4xl md:text-5xl lowercase mb-4">from confusion to clarity</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto lowercase">our ai-driven process simplifies the most complex subjects in three simple steps.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-16 relative">
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="w-20 h-20 rounded-2xl bg-surface-container border border-white/10 flex items-center justify-center text-primary mb-8 shadow-xl">
+<span class="material-symbols-outlined text-4xl">upload_file</span>
+</div>
+<h3 class="font-headline-md text-2xl mb-4 lowercase">1. upload &amp; scan</h3>
+<p class="text-on-surface-variant lowercase">Upload your handwritten notes or textbook pages. Our OCR AI digitizes and understands the context instantly.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="w-20 h-20 rounded-2xl bg-surface-container border border-white/10 flex items-center justify-center text-primary mb-8 shadow-xl">
+<span class="material-symbols-outlined text-4xl">psychology</span>
+</div>
+<h3 class="font-headline-md text-2xl mb-4 lowercase">2. ai analysis</h3>
+<p class="text-on-surface-variant lowercase">Dirasati AI identifies key concepts, creates visual summaries, and highlights common exam pitfalls for that specific topic.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="w-20 h-20 rounded-2xl bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary mb-8 shadow-xl">
+<span class="material-symbols-outlined text-4xl">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-2xl mb-4 lowercase">3. personalized practice</h3>
+<p class="text-on-surface-variant lowercase">Receive a tailored set of exercises that adapt in difficulty based on your performance, ensuring total mastery.</p>
+</div>
+</div>
+</section>
+<!-- Redesigned AI Process Architecture Section -->
+<section class="relative min-h-[800px] py-32 bg-surface overflow-hidden" id="ai-architecture">
+<div class="absolute inset-0 deep-glow pointer-events-none"></div>
+<div class="max-w-container-max mx-auto px-gutter relative z-10">
+<div class="text-center mb-24">
+<div class="inline-flex items-center px-4 py-1 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-label-sm text-xs mb-6 lowercase">
+                powered by advanced ai
+            </div>
+<h2 class="font-headline-lg text-5xl md:text-6xl mb-6">Our AI Process</h2>
+<p class="text-on-surface-variant text-lg max-w-2xl mx-auto">Watch how we transform your study materials into personalized learning experiences.</p>
+</div>
+<div class="relative w-full h-[500px] mx-auto max-w-5xl" id="neural-map-container">
+<svg class="svg-connections" id="connections-svg" preserveaspectratio="none" viewbox="0 0 1000 500">
+<path class="connection-line" d="M 250 100 Q 500 250 500 250"></path>
+<path class="connection-line" d="M 220 250 Q 500 250 500 250"></path>
+<path class="connection-line" d="M 250 400 Q 500 250 500 250"></path>
+<path class="connection-line" d="M 750 100 Q 500 250 500 250"></path>
+<path class="connection-line" d="M 780 250 Q 500 250 500 250"></path>
+<path class="connection-line" d="M 750 400 Q 500 250 500 250"></path>
+</svg>
+<div class="central-core">
+<div class="core-inner">
+<span class="material-symbols-outlined text-brand-primary text-3xl">code</span>
+</div>
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-center w-full">
+<p class="text-white font-bold text-sm tracking-wider uppercase">AI Engine</p>
+<p class="text-brand-primary text-[10px] uppercase font-bold opacity-70">Core Processor</p>
+</div>
+</div>
+<div class="neural-node floating-node" style="top: 15%; left: 10%; animation-delay: 0s;">
+<div class="icon-box"><span class="material-symbols-outlined text-brand-primary text-lg">add_a_photo</span></div>
+<span>photo scan</span>
+</div>
+<div class="neural-node floating-node" style="top: 45%; left: 5%; animation-delay: -1.5s;">
+<div class="icon-box"><span class="material-symbols-outlined text-brand-primary text-lg">document_scanner</span></div>
+<span>ocr processing</span>
+</div>
+<div class="neural-node floating-node" style="top: 75%; left: 10%; animation-delay: -3s;">
+<div class="icon-box"><span class="material-symbols-outlined text-brand-primary text-lg">bolt</span></div>
+<span>adaptive practice</span>
+</div>
+<div class="neural-node floating-node" style="top: 15%; right: 10%; animation-delay: -0.7s;">
+<div class="icon-box"><span class="material-symbols-outlined text-brand-primary text-lg">analytics</span></div>
+<span>concept analysis</span>
+</div>
+<div class="neural-node floating-node" style="top: 45%; right: 5%; animation-delay: -2.2s;">
+<div class="icon-box"><span class="material-symbols-outlined text-brand-primary text-lg">summarize</span></div>
+<span>smart summaries</span>
+</div>
+<div class="neural-node floating-node" style="top: 75%; right: 10%; animation-delay: -4s;">
+<div class="icon-box"><span class="material-symbols-outlined text-brand-primary text-lg">person_pin</span></div>
+<span>personalized study plan</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Grid -->
+<section class="py-32 px-gutter max-w-container-max mx-auto relative overflow-visible" id="features">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-primary/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+<div class="feature-card-wrapper transition-all duration-700 delay-[100ms]">
+<div class="feature-card h-full p-10 rounded-3xl relative overflow-hidden group">
+<div class="relative z-10">
+<div class="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-8 icon-float">
+<span class="material-symbols-outlined text-primary text-4xl">psychology</span>
+</div>
+<h3 class="text-2xl font-bold mb-4 tracking-tight lowercase text-on-surface">contextual ai tutor</h3>
+<p class="text-on-surface-variant/80 leading-relaxed lowercase">Our tutor doesn't just give answers. It guides you through the logic using Socratic questioning, ensuring you truly understand.</p>
+</div>
+<div class="absolute inset-px rounded-3xl border border-white/5 pointer-events-none"></div>
+</div>
+</div>
+<div class="feature-card-wrapper transition-all duration-700 delay-[250ms]">
+<div class="feature-card h-full p-10 rounded-3xl relative overflow-hidden group">
+<div class="relative z-10">
+<div class="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-8 icon-float" style="animation-delay: -1s;">
+<span class="material-symbols-outlined text-primary text-4xl">edit_note</span>
+</div>
+<h3 class="text-2xl font-bold mb-4 tracking-tight lowercase text-on-surface">smart summaries</h3>
+<p class="text-on-surface-variant/80 leading-relaxed lowercase">Convert 20-page chapters into 2-page essential summaries with bullet points, flashcards, and mind maps automatically generated.</p>
+</div>
+<div class="absolute inset-px rounded-3xl border border-white/5 pointer-events-none"></div>
+</div>
+</div>
+<div class="feature-card-wrapper transition-all duration-700 delay-[400ms]">
+<div class="feature-card h-full p-10 rounded-3xl relative overflow-hidden group">
+<div class="relative z-10">
+<div class="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-8 icon-float" style="animation-delay: -2s;">
+<span class="material-symbols-outlined text-primary text-4xl">monitoring</span>
+</div>
+<h3 class="text-2xl font-bold mb-4 tracking-tight lowercase text-on-surface">real-time analytics</h3>
+<p class="text-on-surface-variant/80 leading-relaxed lowercase">See exactly which sections of the national exam you're ready for and where you need 15% more practice to hit 20/20.</p>
+</div>
+<div class="absolute inset-px rounded-3xl border border-white/5 pointer-events-none"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Student Success Stories -->
+<section class="py-32 bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-lg text-4xl text-center lowercase mb-16">from students like you</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="p-8 bg-surface rounded-2xl border border-white/5 italic text-on-surface-variant">
+                "I was struggling with math SM-A until I used Dirasati's AI tutor. The way it explains complex number rotations is better than any private tutoring I had."
+                <div class="mt-6 flex items-center gap-4 not-italic">
+<div class="w-10 h-10 rounded-full bg-primary/20"></div>
+<div>
+<div class="font-bold text-on-surface text-sm lowercase">Anas K.</div>
+<div class="text-xs lowercase">Lycée Moulay Youssef, 18.5/20 Bac</div>
+</div>
+</div>
+</div>
+<div class="p-8 bg-surface rounded-2xl border border-white/5 italic text-on-surface-variant">
+                "The notes scanner is a lifesaver. I photograph my teacher's whiteboard and it creates a structured guide with definitions and exercises instantly."
+                <div class="mt-6 flex items-center gap-4 not-italic">
+<div class="w-10 h-10 rounded-full bg-secondary/20"></div>
+<div>
+<div class="font-bold text-on-surface text-sm lowercase">Salma B.</div>
+<div class="text-xs lowercase">Lycée Descartes, 17.2/20 Bac</div>
+</div>
+</div>
+</div>
+<div class="p-8 bg-surface rounded-2xl border border-white/5 italic text-on-surface-variant">
+                "Finally a platform that understands the Moroccan curriculum specifically. The predicted exam questions were 80% accurate for the 2023 session."
+                <div class="mt-6 flex items-center gap-4 not-italic">
+<div class="w-10 h-10 rounded-full bg-tertiary/20"></div>
+<div>
+<div class="font-bold text-on-surface text-sm lowercase">Omar L.</div>
+<div class="text-xs lowercase">Institution Annis, 19.1/20 Bac</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-32 bg-surface relative" id="pricing">
+<div class="max-w-container-max mx-auto px-gutter relative z-10">
+<div class="text-center mb-20">
+<h2 class="font-headline-lg text-4xl md:text-5xl lowercase">invest in your future</h2>
+<p class="text-on-surface-variant mt-4 lowercase">affordable plans designed for the moroccan student context.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+<div class="glass-card p-10 rounded-3xl border-white/5 flex flex-col">
+<div class="mb-8">
+<span class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">entry</span>
+<h3 class="text-3xl font-hero-display mt-2 lowercase">gratuit</h3>
+<div class="mt-4 flex items-baseline">
+<span class="text-4xl font-hero-display">0</span>
+<span class="text-on-surface-variant ml-2">mad</span>
+</div>
+</div>
+<ul class="flex flex-col gap-5 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> 5 ai tutor questions / day</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> access to 10 standard modules</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> community leaderboard</li>
+</ul>
+<button class="w-full py-4 rounded-xl border border-white/20 text-on-surface hover:bg-white/5 transition-all lowercase">start for free</button>
+</div>
+<div class="glass-card p-10 rounded-3xl border-[#2D8FFF]/40 bg-surface-container-low/80 flex flex-col relative scale-105 shadow-[0_0_50px_-12px_rgba(45,143,255,0.3)]">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#2D8FFF] text-white px-4 py-1 rounded-full text-xs font-bold uppercase">recommended</div>
+<div class="mb-8">
+<span class="text-[10px] uppercase tracking-widest font-bold text-[#2D8FFF]">standard</span>
+<h3 class="text-3xl font-hero-display mt-2 lowercase">pro</h3>
+<div class="mt-4 flex items-baseline">
+<span class="text-4xl font-hero-display">79</span>
+<span class="text-on-surface-variant ml-2">mad / mo</span>
+</div>
+</div>
+<ul class="flex flex-col gap-5 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-[#2D8FFF] text-xl">check_circle</span> unlimited ai tutor access</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-[#2D8FFF] text-xl">check_circle</span> all 120+ modules &amp; courses</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-[#2D8FFF] text-xl">check_circle</span> adaptive study planner</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-[#2D8FFF] text-xl">check_circle</span> 50 notes scans per month</li>
+</ul>
+<button class="w-full py-4 rounded-xl bg-[#2D8FFF] text-white font-bold hover:brightness-110 shadow-lg shadow-[#2D8FFF]/20 transition-all lowercase">unlock full potential</button>
+</div>
+<div class="glass-card p-10 rounded-3xl border-white/5 flex flex-col">
+<div class="mb-8">
+<span class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">complete</span>
+<h3 class="text-3xl font-hero-display mt-2 lowercase">premium</h3>
+<div class="mt-4 flex items-baseline">
+<span class="text-4xl font-hero-display">149</span>
+<span class="text-on-surface-variant ml-2">mad / mo</span>
+</div>
+</div>
+<ul class="flex flex-col gap-5 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> everything in pro</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> unlimited notes scanning</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> priority 1-on-1 human support</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> offline access mode</li>
+</ul>
+<button class="w-full py-4 rounded-xl border border-white/20 text-on-surface hover:bg-white/5 transition-all lowercase">get premium access</button>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-32 relative overflow-hidden">
+<div class="absolute inset-0 blue-glow opacity-50"></div>
+<div class="max-w-4xl mx-auto px-gutter text-center relative z-10">
+<h2 class="font-hero-display text-5xl mb-8 lowercase">ready to ace your national exam?</h2>
+<p class="text-body-lg text-on-surface-variant mb-12 lowercase">Join the thousands of students who have transformed their grades with AI. Your success story starts today.</p>
+<button class="px-10 py-5 bg-[#2D8FFF] text-white rounded-2xl font-bold text-lg hover:scale-105 transition-all lowercase">Create your free account</button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-white/5 py-20">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+<div class="flex flex-col gap-6">
+<span class="font-hero-display text-2xl text-primary lowercase">dirasati ai</span>
+<p class="text-sm text-on-surface-variant lowercase">empowering the next generation of moroccan excellence through accessible, intelligent education.</p>
+<div class="flex gap-4">
+<a class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-sm">language</span></a>
+<a class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-sm">share</span></a>
+<a class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-sm">mail</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-bold mb-6 lowercase">platform</h4>
+<ul class="flex flex-col gap-4 text-sm text-on-surface-variant lowercase">
+<li><a class="hover:text-primary transition-colors" href="#">how it works</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">course library</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">ai tutor logic</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">pricing plans</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 lowercase">subjects</h4>
+<ul class="flex flex-col gap-4 text-sm text-on-surface-variant lowercase">
+<li><a class="hover:text-primary transition-colors" href="#">mathématiques sm-a/b</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">physique-chimie</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">sciences de la vie et terre</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">philosophie</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 lowercase">legal &amp; support</h4>
+<ul class="flex flex-col gap-4 text-sm text-on-surface-variant lowercase">
+<li><a class="hover:text-primary transition-colors" href="#">privacy policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">terms of service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">student support</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">institutional partnerships</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-on-surface-variant lowercase">© 2024 dirasati ai. all rights reserved. developed in casablanca.</p>
+<div class="flex gap-8 text-xs text-on-surface-variant lowercase">
+<a href="#">cookies</a>
+<a href="#">security</a>
+<a href="#">accessibility</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Navbar Resizable and Scroll Effect
+    const nav = document.getElementById('main-nav');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const menuIcon = document.getElementById('menu-icon');
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            nav.classList.add('scrolled', 'backdrop-blur-xl');
+        } else {
+            nav.classList.remove('scrolled', 'backdrop-blur-xl');
+        }
+    });
+
+    // Mobile Menu Toggle
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        const isHidden = mobileMenu.classList.contains('hidden');
+        menuIcon.textContent = isHidden ? 'menu' : 'close';
+        
+        if(!isHidden) {
+            mobileMenu.style.transform = 'scaleY(1)';
+            mobileMenu.style.opacity = '1';
+        }
+    });
+
+    // Close menu when clicking links
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuIcon.textContent = 'menu';
+        });
+    });
+
+    // Features Section High-End Motion Logic
+    const initFeaturesMotion = () => {
+        const featureCards = document.querySelectorAll('.feature-card');
+        const featureWrappers = document.querySelectorAll('.feature-card-wrapper');
+
+        const featureObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelector('.feature-card').classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        featureWrappers.forEach(wrapper => featureObserver.observe(wrapper));
+
+        featureCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 15;
+                const rotateY = (centerX - x) / 15;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            });
+        });
+    };
+
+    // Neural Map Dynamic Connections
+    const initNeuralMap = () => {
+        const svg = document.getElementById('connections-svg');
+        const core = document.querySelector('.central-core');
+        const nodes = document.querySelectorAll('.neural-node');
+        
+        const updateLines = () => {
+            const svgRect = svg.getBoundingClientRect();
+            const coreRect = core.getBoundingClientRect();
+            const centerX = coreRect.left + coreRect.width / 2 - svgRect.left;
+            const centerY = coreRect.top + coreRect.height / 2 - svgRect.top;
+
+            let pathsHtml = '';
+            nodes.forEach(node => {
+                const nodeRect = node.getBoundingClientRect();
+                const nodeX = nodeRect.left + nodeRect.width / 2 - svgRect.left;
+                const nodeY = nodeRect.top + nodeRect.height / 2 - svgRect.top;
+
+                const cpX = (centerX + nodeX) / 2;
+                const cpY = centerY; 
+
+                pathsHtml += `<path class="connection-line" d="M ${centerX} ${centerY} Q ${cpX} ${cpY} ${nodeX} ${nodeY}" />`;
+            });
+            svg.innerHTML = pathsHtml;
+        };
+
+        setTimeout(updateLines, 100);
+        window.addEventListener('resize', updateLines);
+        setInterval(updateLines, 100);
+    };
+
+    // Start Everything
+    window.addEventListener('load', () => {
+        initFeaturesMotion();
+        initNeuralMap();
+    });
+</script>
+</body></html>

@@ -1,0 +1,79 @@
+{
+  "years": [2025, 2024, 2023, 2022, 2021, 2020],
+  "sessions": ["normale", "rattrapage"],
+  "catalogues": [
+    {
+      "academic_level": "1ere_bac",
+      "exam_type": "regionale",
+      "track": "regional",
+      "region": "Regional",
+      "subjects": [
+        { "slug": "arabe", "label": "Arabe", "description": "Sujet régional de langue arabe pour la fin de 1ère année Bac.", "national_average": 11.2 },
+        { "slug": "islamic", "label": "Éducation Islamique", "description": "Sujet régional d’éducation islamique pour la fin de 1ère année Bac.", "national_average": 11.0 },
+        { "slug": "francais", "label": "Français", "description": "Sujet régional de français avec correction pour la 1ère année Bac.", "national_average": 10.8 },
+        { "slug": "histoire-geographie", "label": "Histoire-Géographie", "description": "Sujet régional d’histoire-géographie pour préparer la méthode documentaire.", "national_average": 10.6 }
+      ]
+    },
+    {
+      "academic_level": "2eme_bac",
+      "exam_type": "nationale",
+      "track": "sciences_physiques",
+      "region": "National",
+      "subjects": [
+        { "slug": "pc", "label": "Physique-Chimie", "description": "Examen national de Physique-Chimie pour Sciences Physiques.", "national_average": 9.8 },
+        { "slug": "math", "label": "Mathématiques", "description": "Examen national de Mathématiques pour Sciences Physiques.", "national_average": 9.5 },
+        { "slug": "svt", "label": "SVT", "description": "Examen national de SVT pour Sciences Physiques.", "national_average": 10.2 },
+        { "slug": "philo", "label": "Philosophie", "description": "Examen national de Philosophie.", "national_average": 10.0 },
+        { "slug": "anglais", "label": "Anglais", "description": "Examen national d’Anglais.", "national_average": 10.5 }
+      ]
+    },
+    {
+      "academic_level": "2eme_bac",
+      "exam_type": "nationale",
+      "track": "svt",
+      "region": "National",
+      "subjects": [
+        { "slug": "svt", "label": "SVT", "description": "Examen national de SVT pour la filière Sciences de la Vie et de la Terre.", "national_average": 10.2 },
+        { "slug": "pc", "label": "Physique-Chimie", "description": "Examen national de Physique-Chimie pour SVT.", "national_average": 9.8 },
+        { "slug": "math", "label": "Mathématiques", "description": "Examen national de Mathématiques pour SVT.", "national_average": 9.5 },
+        { "slug": "philo", "label": "Philosophie", "description": "Examen national de Philosophie.", "national_average": 10.0 },
+        { "slug": "anglais", "label": "Anglais", "description": "Examen national d’Anglais.", "national_average": 10.5 }
+      ]
+    },
+    {
+      "academic_level": "2eme_bac",
+      "exam_type": "nationale",
+      "track": "sciences_economiques",
+      "region": "National",
+      "subjects": [
+        { "slug": "math", "label": "Mathématiques", "description": "Examen national de Mathématiques pour Sciences Économiques.", "national_average": 9.5 },
+        { "slug": "histoire-geographie", "label": "Histoire-Géographie", "description": "Examen national d’Histoire-Géographie pour Sciences Économiques.", "national_average": 10.6 },
+        { "slug": "philo", "label": "Philosophie", "description": "Examen national de Philosophie.", "national_average": 10.0 },
+        { "slug": "anglais", "label": "Anglais", "description": "Examen national d’Anglais.", "national_average": 10.5 }
+      ]
+    },
+    {
+      "academic_level": "2eme_bac",
+      "exam_type": "nationale",
+      "track": "lettres",
+      "region": "National",
+      "subjects": [
+        { "slug": "arabe", "label": "Arabe", "description": "Examen national d’Arabe pour Lettres et Sciences Humaines.", "national_average": 11.2 },
+        { "slug": "histoire-geographie", "label": "Histoire-Géographie", "description": "Examen national d’Histoire-Géographie pour Lettres.", "national_average": 10.6 },
+        { "slug": "philo", "label": "Philosophie", "description": "Examen national de Philosophie pour Lettres.", "national_average": 10.0 },
+        { "slug": "francais", "label": "Français", "description": "Examen national de Français pour Lettres.", "national_average": 10.8 },
+        { "slug": "anglais", "label": "Anglais", "description": "Examen national d’Anglais.", "national_average": 10.5 }
+      ]
+    }
+  ],
+  "pdf_overrides": [
+    { "slug": "arabe", "academic_level": "1ere_bac", "track": "regional", "exam_type": "regionale", "year": 2025, "session": "normale", "pdf_url": "/documents/exams/regional-arabe-2025-normale.pdf", "correction_pdf_url": "/documents/exams/regional-arabe-2025-normale-correction.pdf", "file_path": "exams/regional-arabe-2025-normale.pdf" },
+    { "slug": "islamic", "academic_level": "1ere_bac", "track": "regional", "exam_type": "regionale", "year": 2025, "session": "normale", "pdf_url": "/documents/exams/regional-islamic-2025-normale.pdf", "correction_pdf_url": "/documents/exams/regional-islamic-2025-normale-correction.pdf", "file_path": "exams/regional-islamic-2025-normale.pdf" },
+    { "slug": "francais", "academic_level": "1ere_bac", "track": "regional", "exam_type": "regionale", "year": 2024, "session": "rattrapage", "pdf_url": "/documents/exams/regional-francais-2024-rattrapage.pdf", "correction_pdf_url": "/documents/exams/regional-francais-2024-rattrapage-correction.pdf", "file_path": "exams/regional-francais-2024-rattrapage.pdf" },
+    { "slug": "histoire-geographie", "academic_level": "1ere_bac", "track": "regional", "exam_type": "regionale", "year": 2025, "session": "normale", "pdf_url": "/documents/exams/regional-hg-2025-normale.pdf", "correction_pdf_url": "/documents/exams/regional-hg-2025-normale-correction.pdf", "file_path": "exams/regional-hg-2025-normale.pdf" },
+    { "slug": "svt", "academic_level": "2eme_bac", "track": "sciences_physiques", "exam_type": "nationale", "year": 2025, "session": "normale", "pdf_url": "/documents/exams/bac-svt-2025-normale.pdf", "correction_pdf_url": "/documents/exams/bac-svt-2025-normale-correction.pdf", "file_path": "exams/bac-svt-2025-normale.pdf" },
+    { "slug": "svt", "academic_level": "2eme_bac", "track": "sciences_physiques", "exam_type": "nationale", "year": 2024, "session": "rattrapage", "pdf_url": "/documents/exams/bac-svt-2024-rattrapage.pdf", "correction_pdf_url": "/documents/exams/bac-svt-2024-rattrapage-correction.pdf", "file_path": "exams/bac-svt-2024-rattrapage.pdf" },
+    { "slug": "pc", "academic_level": "2eme_bac", "track": "sciences_physiques", "exam_type": "nationale", "year": 2025, "session": "normale", "pdf_url": "/documents/exams/bac-pc-2025-normale.pdf", "correction_pdf_url": "/documents/exams/bac-pc-2025-normale-correction.pdf", "file_path": "exams/bac-pc-2025-normale.pdf" },
+    { "slug": "math", "academic_level": "2eme_bac", "track": "sciences_physiques", "exam_type": "nationale", "year": 2024, "session": "normale", "pdf_url": "/documents/exams/bac-math-2024-normale.pdf", "correction_pdf_url": "/documents/exams/bac-math-2024-normale-correction.pdf", "file_path": "exams/bac-math-2024-normale.pdf" }
+  ]
+}
