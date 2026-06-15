@@ -499,3 +499,4 @@ Continue implementing the full BAC preparation system:
 - Notifications system
 - Full translation for every authenticated page
 
+"# DIRASATI-sas" 
