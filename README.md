@@ -500,3 +500,4 @@ Continue implementing the full BAC preparation system:
 - Full translation for every authenticated page
 
 "# DIRASATI-sas" 
+"# Dirassa_ai" 
